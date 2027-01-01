@@ -5,9 +5,11 @@
 
 [Header Rewrite]
 http-request ^https:\/\/photos\.adobe\.io\/v2\/accounts?(?:\/[^/?#]+)?(?:\?.*)?$ header-del 'if-none-match'
+http-request ^https:\/\/lcs-mobile-cops\.adobe\.io\/mobile_profile\/nul\/v\d header-del 'if-none-match'
 
 [Script]
-lightroom = type=http-response, pattern=^https:\/\/photos\.adobe\.io\/v2\/accounts?(?:\/[^/?#]+)?(?:\?.*)?$, requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/NuanhgQ/adobelightroom-module/main/js/lightroom.js
+lightroom-account = type=http-response, pattern=^https:\/\/photos\.adobe\.io\/v2\/accounts?(?:\/[^/?#]+)?(?:\?.*)?$, requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/NuanhgQ/adobelightroom-module/main/js/lightroom.js
+lightroom-profile = type=http-response, pattern=^https:\/\/lcs-mobile-cops\.adobe\.io\/mobile_profile\/nul\/v\d, requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/NuanhgQ/adobelightroom-module/main/js/adobe_profile.js
 
 [MITM]
-hostname = %APPEND% photos.adobe.io
+hostname = %APPEND% photos.adobe.io, lcs-mobile-cops.adobe.io
